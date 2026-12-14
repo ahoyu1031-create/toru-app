@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-14 夜（月・21:00〜23:40）— PC の部品一覧・C:/E: の容量の掃除・Google ドライブの同期を止めてアプリを外した
+
+- 部品: Core i7-13700F／ASRock B760 TW/D4／DDR4-3200 16GB×2（4 本中 2 本・最大 128GB）／RTX 4060 Ti 8GB／C: WD Blue SN570 1TB（NVMe）／E: BUFFALO SSD-PHPA（USB 外付け 1TB）／Windows 11 Home 26H2。電源の容量はソフトから読めない。
+- 消した物（オーナー GO）: Temp の `remotion-webpack-bundle-*` 10 個 46.7GB・C: のごみ箱 18.8GB・`ProgramData\Apple Computer\iTunes\iPhone Temporary Files` 8.7GB・AEJuice（`Documents\AEJuice`＋`AppData\Roaming\AEJuice`）・画面描画のキャッシュ 6.9GB・pip/npm キャッシュ 6.6GB（`_npx` は残した）・`Downloads\nvidia-621.24`・`output\_daily` の写し 436 本（ハードリンクなので空きは 0・元の final.mp4 731 本は無傷）。C: の空き 173.7→298.3GB。
+- AEJuice の後始末: `camera-lab.ps1`・`yoko-lab.ps1` の指示文から AEJuice を外した（ParseFile 0・ASCII のみ）。`config/aejuice-catalog.json` と `scripts/yoko/aejuice-scan.mjs` を削除。**検証日＝12/15 昼の yoko-lab・12/16 朝の camera-lab**。Pack Manager のアプリ本体（Program Files）は残っている。
+- 消さなかった物（オーナーが途中で止めた）: iPhone バックアップ 36.4GB・Hunyuan3D 25GB・`_samples\blender-2026-11-14\hy3d` 6.8GB・Call of Duty の残骸 19.8GB（Steam 上は未インストール）・公開済みの body.mp4 11.1GB・検査用静止画 15.5GB・`Videos\Captures`。**`output\_samples` は消してはいけない**（daily-brief.ps1 L293〜304 と morning-demo.ps1 L178 が見本として読む・戻し用の控えも入っている）。Qwen3-TTS は Voicebox の代わりの声の可能性があるので残す。
+- Google ドライブ: 12/11 から E:・ドキュメント・デスクトップを同期する設定になっていて、今夜 21:44〜 に 12.7GB 上がり 15GB 枠が満杯に。ブラウザで「パソコン > マイ コンピュータ」とごみ箱（12/11 の SteamLibrary の写しも）を完全に削除 → オーナー確認で枠は空いた。**私のミス: アプリがログアウト済みと思い込んで消した（実際は 23:12 に再ログインしていた）**。直後にアプリを止め、PC 側のファイル数が同じ事を確認（E:\AI project 139,646・SteamLibrary 1,728・Documents 2,128）。その後 Google Drive for desktop をアンインストール（exit 3010＝再起動で後片づけ）。
+- E: はオーナー自身が `fortnite`・`仮見積り`・`新しいフォルダー`・`息吹　ドラクエ` を削除。E: の空き 316.7→594.3GB。夜のブリーフ（Lemo 型）は `E:\GitHub\lemo-opuscar` を読む＝外付けが外れると夜が止まる。
+- 工場の確認（23:30）: 予約 23 個・スクリプト全部あり・追跡ファイルの欠け 0・日付つき 665 本・`npx remotion compositions` 25 秒で 135 型・tsc 0・sales/pending-manual exit 0。**12/15 の全ラインの成否で最終確認**（オーナー指示）。
+
 ## 2026-11-23 夜（月・22:06〜）— 公式 LINE の受け口を Cloudflare Workers に出した
 
 - オーナーが Cloudflare の API トークン（雛形「Cloudflare Workers 編集」・期限 2027-11-23）とアカウント ID を `.env` 71・72 行に保存（verify=active）。グローバル API キーは使わない。
