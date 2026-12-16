@@ -4,6 +4,17 @@
 
 ---
 
+## 2026-12-16 夜〜12/17 未明 — Unreal Engine 5.9 の試作・段階 1（短い映像）完成
+
+- 司令塔のカード（Notion `437e0bf3aded81e8bec2dc026a39e86f`）どおり。UE 5.9.0 は `C:\Users\PC_User\Epic Games\UE_5.9`、プロジェクトは `E:\unreal engine\projects\mainichi-ue-trial`（ブループリントのみ・中身 1.29GB／ディスク上 1.39GB）。
+- メモリを空けるために閉じた物（会長 OK）: 会長の UE エディタ（9.2→13.3GB）と Edge（→14.6GB）。どちらも窓なしで普通に閉じた。
+- 作り方: `Scripts\build_film.py` が場面・質感・光・Level Sequence・MRQ 設定を全部作り、`job.ps1`→`run-ue.ps1` が UnrealEditor-Cmd を 1 つだけ動かして RAM/VRAM を 2 秒ごとに測る（`Runs\runs.csv`）。15 回全部 exit 0。本番 420 コマの書き出し 165〜168 秒。エディタ最大 5.3GB・VRAM 最大 6.7GB/8GB・空きの最小 7.7GB。
+- つまずき: 球の transform track が scale も持っていて 1 倍に戻る（scale チャンネルに既定値）／`-game` で PlayerStart が無いと見えない pawn が原点＝壁の中に出て壁が先に崩れる（PlayerStart を遠くへ）／外の破片の初期の重なり。
+- 受け渡し: 孤立した枝 `share/ue-trial-261216`（16ffc76）に `ue-film-720p.mp4`（14 秒・4.4MB）・jpg 3 枚・NOTES.md・dashboard/vercel.json。会長に SendUserFile 済み。カードに返事（05:45）。
+- 未着手: 段階 3（Claude Code 接続。今の README はカードと一致・bash は PATH に無い）→段階 2→使い回し。6:00 の区切りで止めた。エディタは残っていない。
+
+---
+
 ## 2026-12-14 夜（月・21:00〜23:40）— PC の部品一覧・C:/E: の容量の掃除・Google ドライブの同期を止めてアプリを外した
 
 - 部品: Core i7-13700F／ASRock B760 TW/D4／DDR4-3200 16GB×2（4 本中 2 本・最大 128GB）／RTX 4060 Ti 8GB／C: WD Blue SN570 1TB（NVMe）／E: BUFFALO SSD-PHPA（USB 外付け 1TB）／Windows 11 Home 26H2。電源の容量はソフトから読めない。
