@@ -4,6 +4,19 @@
 
 ---
 
+## 2026-12-17（木）— 30 秒の戦闘映像（予告編）完成・それを遊べる形にしたゲーム（M0〜M3）・段階 2 と使い回しを枝へ
+
+- 会長の指示 3 つ（5:47 戦闘シーン 30 秒・最高の出来／6:33 週上限は無視して Unreal で・キーボードとマウス／12:25〜12:29 予告編を遊べる形のゲームに・要件を全部書いて全部作る・100fps・音はライセンスを確かめた OSS・three.js も調整）を司令塔経由で受けた。エンジンは UE5 本体・three.js は軽い版の候補に（`Battle\game\REQUIREMENTS.md` §0-A）。
+- 映画: 42 カット・1,800 コマ（1920×1080・60fps）。最後の書き出し BFin2 は 614 秒・exit 0。S02 の自販機が白い箱に見えた → 赤い本体＋光る前面に作り直し（`Scripts\battle_vending.py`）。仕上げ `Battle\post\post_film.py`（つなぐ→720p→縦→一覧）＝合計約 7 分。音は自作の管弦楽（tinysoundfont＋MuseScore_General.sf2・MIT）。縦版は `vertical.py`（カットごとに見どころで切り出し・文字カードは縦用に描き直し）。
+- ゲーム: ブループリントは文章（.bpdsl 5 本）から Python で丸ごと組む（`Scripts\game\game_build.py`・1 回約 2 分）。自動で遊ぶ 3 人（expert／novice＝4 回に 1 回よけない・早さばらばら・2 割うろうろ／idle）＋表 `autoplay_matrix.ps1`→`autoplay_report.py`。録画は ddagrab（gdigrab は黒）＋出来事のログで自動カット（`cut_game_video.py`）。起動は `Play-KAGARI.bat`（工場の重い作業の 40 分前は断り、5 分前に窓を普通に閉じる）。
+- つまずき: DSL の elif/else の入れ子・SelectString の場所・`(+ x)` の引数 1 個／動かす的が Static で自動操縦が 195m で止まる（Movable に）／最後の板への一撃が核への一撃に数えられる（StrikePh）／予告の光が強すぎて地面が白い（1/4〜1/5 に）／とどめの爆発が灰色だけ（閃光 4 万 cd を足す）。
+- 数字: 今日 Unreal を 108 回＋動かし、エラーで終わったのは 4 回（全部数十秒で止まり、直して再実行）。エディタ最大 8.2GB・VRAM 最大 5.6GB・空きの最小 4.5GB。性能 1080p 歩き 30 秒＝平均 8.93ms（約 112fps）。
+- 難しさ（T-04 の表）: t4a（最初）expert 50s・novice 中央値 48s → t4b（障壁は殴るたびに 45m 押し返し次の波動まで固い・装甲板は槍のあとに 1 枚だけ開く）expert 62s・novice 76s → t4c（傷を負わずにしのいだ時だけ開く）で novice seed 5 が核の区間で 4 回時間切れ＝**cp=5 のやり直しで ORRERY の Goal が空のまま＝核に届かない不具合**（SetPhase 4 を飛ばすため）→ Goal も入れて直し（gb27）、`G_City?cp=5` から expert 7 秒で勝てるのを確認 → t4d（今の版）: expert 62s S 傷 0・idle 50.5s 負け・novice 6/6 クリア（1 回はやり直し 1 回）・**中央値 93 秒＝3 分は未達**。待ち時間で延ばさず中身を足す方針（NOTES の案 1〜3）。
+- 性能（戦いの最中・1080p・expert 1 回 `-perf`）: 平均 9.18ms（約 109fps）・p95 9.99ms・GPU p95 9.33ms。F-01 のうち平均 9.0ms だけ 0.18ms 未達。3 回の中央値はまだ。
+- 録画 cap4（新しい拍子）: 最後のショットが Result+1.0 でゲームが閉じた後の**デスクトップ（ブラウザの画面）が映った** → Result+0.2 で切る。核の区間でカメラが ORRERY の中に入り 0.5 秒黒い（カメラの不具合・M5 で直す）→ その所を避けて切った。暗いコマの機械検査で、ゲームの部分に 0。
+- 受け渡し: 枝 `share/ue-trial-261216`（feb6ead・push 済み）に ue-battle-720p（30 秒・12.3MB）・ue-battle-vertical（13.3MB・文字カードは縦用に描き直し）・ue-game-720p（33.6 秒・12.3MB）・reuse 5 枚・NOTES（段階 2・使い回し）。会長に映画を SendUserFile 済み。Notion のカードに返事（16:35）。`README-PLAY.md`・`Watch-PV.bat`（PV\yukagari-pv-1080p.mp4）を追加。
+- 工場: 今日の TORU-* は全部 rc=0（15:2x に確認）。UE は 17:25 で止める（18:00 DailyBrief が重い）。
+
 ## 2026-12-16 夜〜12/17 未明 — Unreal Engine 5.9 の試作・段階 1（短い映像）完成
 
 - 司令塔のカード（Notion `437e0bf3aded81e8bec2dc026a39e86f`）どおり。UE 5.9.0 は `C:\Users\PC_User\Epic Games\UE_5.9`、プロジェクトは `E:\unreal engine\projects\mainichi-ue-trial`（ブループリントのみ・中身 1.29GB／ディスク上 1.39GB）。
