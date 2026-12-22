@@ -13,8 +13,8 @@
   - 素材: CMU Graphics Lab Motion Capture Database の BVH 版（una-dinosauria/cmu-mocap・35_01 歩き／35_17 走り／16_55 走り／09_02 速い走り）。研究・商用とも無料・制限なし、謝辞を頼まれている（文面は REQUIREMENTS の「入れた物」とクレジットの項 D-04 に足した）。お金はかからない。Epic の Game Animation Sample は使っていない。
   - 骨に移す: `Battle\design\mocap\retarget_cmu.py`（新規・numpy）。CMU の骨の向きを UE のマネキンの 25 本の骨へ、休みの姿勢どうしの差で移す。1 歩の周期を姿勢の似ている所で切り出し、継ぎ目は 1 周前の本物の動きへ溶かして閉じる。19 m の重さ: 速さ 0.72 倍（歩き）／0.78 倍（走り）／0.9 倍（ダッシュ）、腰を 2.5〜4.5% 落とす、踏むたびに 2〜4 cm 沈む、接地中の足は床に固定（2 本の骨の IK）、つま先は床より下に行かない。
   - 直した欠陥: BVH の 1 コマ目は T ポーズ（動きではない）で、周期の継ぎ目に入り込んで走りの右足が 6 cm 浮いていた → 捨てた。継ぎ目は「最初の姿勢へ回転を足す」やり方だと脚が伸び切らなかった → 1 周前の動きへ溶かす形に。
-  - 測った結果（接地中の足首の滑り・つま先の一番低い高さ）: 歩き 左右 0 cm/s・0.7/0.5 cm、走り 11/0 cm/s・0.8 cm、ダッシュ 17/63 cm/s・0.8 cm。**ダッシュの右足はまだ少し滑る**（接地が 3〜4 コマと短い）。
-  - 並べた動画: `Battle\design\bpy\mocap_compare.py`（Blender・粘土の絵）＋`compose_mocap_video.py`（字幕）→ 9 秒（歩き 4・走り 3・ダッシュ 2 秒、左がいまの動き・右がモーキャプ、足元に 1.7 m の人）。share に `kagari-v3-mocap-vs-now.mp4` で push（3844629）・会長に SendUserFile。
+  - 測った結果（接地中の足首の滑り・つま先の一番低い高さ）: 1 回目は歩き 左右 0 cm/s・0.7/0.5 cm、走り 11/0、ダッシュ 17/63 cm/s（着地で減速しながら滑っていた）。→ 足を「止まった所」でなく「着いた所」に固定し、かかとが上がった後はつま先を軸に転がすよう直した（10:00）。足首は接地中 0 cm/s、つま先が床にある間の滑り（中央値）は歩き 3／走り 11〜27／ダッシュ 6 cm/s。テンプレのダッシュは同じ測り方で 67〜145 cm/s。
+  - 並べた動画: `Battle\design\bpy\mocap_compare.py`（Blender・粘土の絵）＋`compose_mocap_video.py`（字幕）→ 9 秒（歩き 4・走り 3・ダッシュ 2 秒、左がいまの動き・右がモーキャプ、足元に 1.7 m の人）。share に `kagari-v3-mocap-vs-now.mp4` で push（3844629）・会長に SendUserFile。足を直した版を `kagari-v3-mocap-vs-now-v2.mp4`（638c465）で足した（前の版は残した）。
   - UE に入れた: `Scripts\game\v2\mocap_write.py`（新規）で `/Game/KagariV2/Mocap/AS_KV_Mocap_Walk/Run/Dash`（30 fps・その場で足踏み・歩きと走りは最後のコマが最初の姿勢）。読み戻して比べた差は最大 0.18 cm。UE 5.9 の AnimationDataController には `initialize_model` が無い（無くても書ける）。
 - まだ: ABP_Kagari の歩き／走りの混ぜ（いまはテンプレの BS_Idle_Walk_Run。横歩き・後ろ歩きも入っている）とダッシュをモーキャプに差し替える。前進だけモーキャプにして横と後ろはテンプレのままにするか、CMU から横・後ろも取るかを決める。ゲーム側の大きさ（`game_build.py`・`Kagari.bpdsl` の 22.2）を 19 m に。自動プレイで確かめ、重さの検査（VR-06）。
 
